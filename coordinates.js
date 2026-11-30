@@ -545,7 +545,7 @@ const Renderer = async options => {
               // vertices
               if(geometry?.vertices?.length) {
                 var tvib, tgvb, tgvi, tvertices
-                var pa, pb, p1, p2, p3, d, nx, ny, nz
+                var pa, pb, pc, p1, p2, p3, d, nx, ny, nz
                 var X1, Y1, Z1, X2, Y2, Z2, X3, Y3, Z3
                 if(geometry.isLine){
                   tvertices = []
@@ -559,7 +559,7 @@ const Renderer = async options => {
                     Y2 = geometry.vertices[i+4]
                     Z2 = geometry.vertices[i+5]
                     
-                    if(i < geometry.vertices.length - 12){
+                    if(i < geometry.vertices.length-11){
                       X3 = geometry.vertices[i+9]
                       Y3 = geometry.vertices[i+10]
                       Z3 = geometry.vertices[i+11]
@@ -568,6 +568,9 @@ const Renderer = async options => {
                         X3 = geometry.vertices[0]
                         Y3 = geometry.vertices[1]
                         Z3 = geometry.vertices[2]
+                        X4 = geometry.vertices[3]
+                        Y4 = geometry.vertices[4]
+                        Z4 = geometry.vertices[5]
                       }else{
                         X3 = geometry.vertices[i+3]
                         Y3 = geometry.vertices[i+4]
@@ -617,6 +620,39 @@ const Renderer = async options => {
                       nx = p1[0] + S(pa) * s / nz
                       ny = p1[1] + C(pa) * s / nz
                       tvertices.push(nx, -ny, nz)
+                      
+                      if(geometry.closePath && i >= geometry.vertices.length-11){
+                        pc = Math.atan2(p4[0]-p3[0], p4[1]-p3[1]) + Math.PI / 2
+                        p3[0] -= renderer.width / 2
+                        p3[1] -= renderer.height / 2
+                        p3[0] /= d / 2
+                        p3[1] /= d / 2
+                        nz = p2[2]
+                        nx = p2[0] + S(pb) * s / nz
+                        ny = p2[1] + C(pb) * s / nz
+                        tvertices.push(nx, -ny, nz)
+                        nz = p2[2]
+                        nx = p2[0] - S(pb) * s / nz
+                        ny = p2[1] - C(pb) * s / nz
+                        tvertices.push(nx, -ny, nz)
+                        nz = p3[2]
+                        nx = p3[0] - S(pc) * s / nz
+                        ny = p3[1] - C(pc) * s / nz
+                        tvertices.push(nx, -ny, nz)
+                        
+                        nz = p3[2]
+                        nx = p3[0] - S(pc) * s / nz
+                        ny = p3[1] - C(pc) * s / nz
+                        tvertices.push(nx, -ny, nz)
+                        nz = p3[2]
+                        nx = p3[0] + S(pc) * s / nz
+                        ny = p3[1] + C(pc) * s / nz
+                        tvertices.push(nx, -ny, nz)
+                        nz = p2[2]
+                        nx = p2[0] + S(pb) * s / nz
+                        ny = p2[1] + C(pb) * s / nz
+                        tvertices.push(nx, -ny, nz)
+                      }
                     }
                   }
                   tvertices = new Float32Array(tvertices)
@@ -2289,6 +2325,7 @@ const LoadGeometry = async (renderer, geoOptions) => {
   var cullFace                 = ''
   var color                    = 0x333333
   var colorMix                 = .1
+  var closePath                = false
   var resolved                 = false // loaded from stock files
   var equirectangular          = -1
   var rotationMode             = 0
@@ -2390,6 +2427,7 @@ const LoadGeometry = async (renderer, geoOptions) => {
       case 'sphereize'          : sphereize = geoOptions[key]; break
       case 'rotationmode'       : rotationMode = geoOptions[key]; break
       case 'rebindtextures'     : rebindTextures = !!geoOptions[key]; break
+      case 'closepath'          : closePath = !!geoOptions[key]; break
       case 'flipx'              : flipX = geoOptions[key]; break
       case 'flipy'              : flipY = geoOptions[key]; break
       case 'flipz'              : flipZ = geoOptions[key]; break
@@ -3661,7 +3699,7 @@ const LoadGeometry = async (renderer, geoOptions) => {
     nstate, vstate, nvstate, shapeData, stride,
     oUvs, oScaleUVX, oScaleUVY, isPartitioned,
     partitionSize, partitionRadius, oCamX, oCamY, oCamZ,
-    oCamRoll, oCamPitch, oCamYaw,
+    oCamRoll, oCamPitch, oCamYaw, closePath
   }
   
   
