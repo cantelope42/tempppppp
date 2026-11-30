@@ -629,6 +629,33 @@ const Renderer = async options => {
                     
                     p1 = (pa+pb)/2
                     p2 = (pb+pc)/2
+                    
+                    p0a[0] -= renderer.width / 2
+                    p0a[1] -= renderer.height / 2
+                    p0b[0] -= renderer.width / 2
+                    p0b[1] -= renderer.height / 2
+                    p1a[0] -= renderer.width / 2
+                    p1a[1] -= renderer.height / 2
+                    p1b[0] -= renderer.width / 2
+                    p1b[1] -= renderer.height / 2
+                    p2a[0] -= renderer.width / 2
+                    p2a[1] -= renderer.height / 2
+                    p2b[0] -= renderer.width / 2
+                    p2b[1] -= renderer.height / 2
+                    
+                    p0a[0] /= d / 2
+                    p0a[1] /= d / 2
+                    p0b[0] /= d / 2
+                    p0b[1] /= d / 2
+                    p1a[0] /= d / 2
+                    p1a[1] /= d / 2
+                    p1b[0] /= d / 2
+                    p1b[1] /= d / 2
+                    p2a[0] /= d / 2
+                    p2a[1] /= d / 2
+                    p2b[0] /= d / 2
+                    p2b[1] /= d / 2
+                    
                     nz = p1a[2]
                     nx = p1a[0] + S(p1) * s / nz
                     ny = p1a[1] + C(p1) * s / nz
