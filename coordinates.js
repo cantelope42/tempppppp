@@ -571,16 +571,12 @@ const Renderer = async options => {
                         X4 = geometry.vertices[3]
                         Y4 = geometry.vertices[4]
                         Z4 = geometry.vertices[5]
-                      }else{
-                        X3 = geometry.vertices[i+3]
-                        Y3 = geometry.vertices[i+4]
-                        Z3 = geometry.vertices[i+5]
                       }
                     }
                     
                     p1 = GetShaderCoord(X1, Y1, Z1, geometry, renderer)
                     p2 = GetShaderCoord(X2, Y2, Z2, geometry, renderer)
-                    p3 = GetShaderCoord(X3, Y3, Z3, geometry, renderer)
+                    p3 = geometry.closePath ? GetShaderCoord(X3, Y3, Z3, geometry, renderer) : p2
                     if(p1[2] > -200 && p2[0] > -200 || equirectangularPlugin){
                       pa = Math.atan2(p2[0]-p1[0], p2[1]-p1[1]) + Math.PI / 2
                       pb = Math.atan2(p3[0]-p2[0], p3[1]-p2[1]) + Math.PI / 2
