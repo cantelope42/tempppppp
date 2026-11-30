@@ -545,24 +545,42 @@ const Renderer = async options => {
               // vertices
               if(geometry?.vertices?.length) {
                 var tvib, tgvb, tgvi, tvertices
-                var p, p1, p2, d, nx, ny, nz
-                var X1, Y1, Z1, X2, Y2, Z2
+                var pa, pb, p1, p2, p3, d, nx, ny, nz
+                var X1, Y1, Z1, X2, Y2, Z2, X3, Y3, Z3
                 if(geometry.isLine){
                   tvertices = []
                   var d = renderer.fov
                   var s = geometry.size * (penumbraPass ? 4 : 1) / 50
                   for(var i = 0; i<geometry.vertices.length; i+=6){
-                    X1 = -geometry.vertices[i+0]
+                    X1 = geometry.vertices[i+0]
                     Y1 = geometry.vertices[i+1]
                     Z1 = geometry.vertices[i+2]
-                    X2 = -geometry.vertices[i+3]
+                    X2 = geometry.vertices[i+3]
                     Y2 = geometry.vertices[i+4]
                     Z2 = geometry.vertices[i+5]
                     
+                    if(i < geometry.vertices.length - 9){
+                      X3 = geometry.vertices[i+6]
+                      Y3 = geometry.vertices[i+7]
+                      Z3 = geometry.vertices[i+8]
+                    }else{
+                      if(geometry.closePath){
+                        X3 = geometry.vertices[0]
+                        Y3 = geometry.vertices[1]
+                        Z3 = geometry.vertices[2]
+                      }else{
+                        X3 = geometry.vertices[i+3]
+                        Y3 = geometry.vertices[i+4]
+                        Z3 = geometry.vertices[i+5]
+                      }
+                    }
+                    
                     p1 = GetShaderCoord(X1, Y1, Z1, geometry, renderer)
                     p2 = GetShaderCoord(X2, Y2, Z2, geometry, renderer)
+                    p3 = GetShaderCoord(X3, Y3, Z3, geometry, renderer)
                     if(p1[2] > -200 && p2[0] > -200 || equirectangularPlugin){
-                      p = Math.atan2(p2[0]-p1[0], p2[1]-p1[1]) + Math.PI / 2
+                      pa = Math.atan2(p2[0]-p1[0], p2[1]-p1[1]) + Math.PI / 2
+                      pb = Math.atan2(p3[0]-p2[0], p3[1]-p2[1]) + Math.PI / 2
 
                       p1[0] -= renderer.width / 2
                       p1[1] -= renderer.height / 2
@@ -575,29 +593,29 @@ const Renderer = async options => {
                       p2[1] /= d / 2
                       
                       nz = p1[2]
-                      nx = p1[0] + S(p) * s / nz
-                      ny = p1[1] + C(p) * s / nz
+                      nx = p1[0] + S(pa) * s / nz
+                      ny = p1[1] + C(pa) * s / nz
                       tvertices.push(nx, -ny, nz)
                       nz = p1[2]
-                      nx = p1[0] - S(p) * s / nz
-                      ny = p1[1] - C(p) * s / nz
+                      nx = p1[0] - S(pa) * s / nz
+                      ny = p1[1] - C(pa) * s / nz
                       tvertices.push(nx, -ny, nz)
                       nz = p2[2]
-                      nx = p2[0] - S(p) * s / nz
-                      ny = p2[1] - C(p) * s / nz
+                      nx = p2[0] - S(pb) * s / nz
+                      ny = p2[1] - C(pb) * s / nz
                       tvertices.push(nx, -ny, nz)
                       
                       nz = p2[2]
-                      nx = p2[0] - S(p) * s / nz
-                      ny = p2[1] - C(p) * s / nz
+                      nx = p2[0] - S(pb) * s / nz
+                      ny = p2[1] - C(pb) * s / nz
                       tvertices.push(nx, -ny, nz)
                       nz = p2[2]
-                      nx = p2[0] + S(p) * s / nz
-                      ny = p2[1] + C(p) * s / nz
+                      nx = p2[0] + S(pb) * s / nz
+                      ny = p2[1] + C(pb) * s / nz
                       tvertices.push(nx, -ny, nz)
                       nz = p1[2]
-                      nx = p1[0] + S(p) * s / nz
-                      ny = p1[1] + C(p) * s / nz
+                      nx = p1[0] + S(pa) * s / nz
+                      ny = p1[1] + C(pa) * s / nz
                       tvertices.push(nx, -ny, nz)
                     }
                   }
@@ -763,7 +781,7 @@ const Renderer = async options => {
                           BindImage(ctx, uniform.canvasTexture,  uniform.refTexture,'canvas', renderer.t, uniform)
                         }else{
                           var l
-                          let suffix = (l=uniform.map.split('.'))[l.length-1].toLowerCase()
+                          let suffix = typeof uniform.map != 'object' ? (l=uniform.map.split('.'))[l.length-1].toLowerCase() : ''
                           
                           if(suffix == 'mp4' || suffix == 'webm' || suffix == 'avi' ||
                              suffix == 'mkv' || suffix == 'ogv'){
@@ -872,7 +890,7 @@ const Renderer = async options => {
                           BindImage(ctx, uniform.canvasTexture,  uniform.refractionTexture, 'canvas', renderer.t, uniform)
                         }else{
                           var l
-                          let suffix = (l=uniform.map.split('.'))[l.length-1].toLowerCase()
+                          let suffix = typeof uniform.map != 'object' ? (l=uniform.map.split('.'))[l.length-1].toLowerCase() : ''
                           if(suffix == 'mp4' || suffix == 'webm' || suffix == 'avi' ||
                              suffix == 'mkv' || suffix == 'ogv'){
                             uniform.textureMode = 'video'
@@ -984,7 +1002,7 @@ const Renderer = async options => {
                           BindImage(ctx, uniform.canvasTexture,  uniform.refraction2Texture, 'canvas', renderer.t, uniform)
                         }else{
                           var l
-                          let suffix = (l=uniform.map.split('.'))[l.length-1].toLowerCase()
+                          let suffix = typeof uniform.map != 'object' ? (l=uniform.map.split('.'))[l.length-1].toLowerCase() : ''
                           
                           if(suffix == 'mp4' || suffix == 'webm' || suffix == 'avi' ||
                              suffix == 'mkv' || suffix == 'ogv'){
@@ -1126,7 +1144,7 @@ const Renderer = async options => {
               
               ctx.activeTexture(ctx.TEXTURE0)
               var l
-              let suffix = (l=geometry.map.split('.'))[l.length-1].toLowerCase()
+              let suffix = typeof geometry.map != 'object' ? (l=geometry.map.split('.'))[l.length-1].toLowerCase() : ''
               
               if(suffix == 'mp4' || suffix == 'webm' || suffix == 'avi' ||
                  suffix == 'mkv' || suffix == 'ogv'){
@@ -6161,7 +6179,7 @@ const BasicShader = async (renderer, options=[]) => {
                   var url = uniform.map
                   if(url){
                     let l
-                    let suffix = (l=url.split('.'))[l.length-1].toLowerCase()
+                    let suffix = typeof url != 'object' ? (l=url.split('.'))[l.length-1].toLowerCase() : ''
                     uniform.refTexture = gl.createTexture()
                     uniform.locRefTheta = gl.getUniformLocation(dset.program, "refTheta")
                     switch(suffix){
@@ -6579,7 +6597,7 @@ const BasicShader = async (renderer, options=[]) => {
             }else{
               dset.iURL = textureURL
               let l
-              let suffix = (l=textureURL.split('.'))[l.length-1].toLowerCase()
+              let suffix = typeof textureURL != 'object' ? (l=textureURL.split('.'))[l.length-1].toLowerCase() : ''
               switch(suffix){
                 case 'mp4': case 'webm': case 'avi': case 'mkv': case 'ogv':
                   geometry.textureMode = 'video'
@@ -6667,7 +6685,7 @@ const BasicShader = async (renderer, options=[]) => {
             }else{
               dset.heightMapURL = heightMapURL
               let l
-              let suffix = (l=heightMapURL.split('.'))[l.length-1].toLowerCase()
+              let suffix = typeof heightMapURL != 'object' ? (l=heightMapURL.split('.'))[l.length-1].toLowerCase() : ''
               switch(suffix){
                 case 'mp4': case 'webm': case 'avi': case 'mkv': case 'ogv':
                   geometry.heightTextureMode = 'video'
