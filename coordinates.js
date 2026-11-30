@@ -559,7 +559,7 @@ const Renderer = async options => {
                   var X2a, Y2a, Z2a, X0b, Y0b, Z0b
                   var X1b, Y1b, Z1b, X2b, Y2b, Z2b
                   var p0a, p1a, p2a, p0b, p1b, p2b
-                  for(var i = 0; i < l-6; i+=6){
+                  for(var i = 0; i < l; i+=6){
                     if(i<6){
                       if(geometry.closePath){
                         X0a = geometry.vertices[l-6+0]
