@@ -546,7 +546,8 @@ const Renderer = async options => {
               if(geometry?.vertices?.length) {
                 var tvib, tgvb, tgvi, tvertices
                 var pa, pb, pc, p1, p2, p3, p4, d, nx, ny, nz
-                var X1, Y1, Z1, X2, Y2, Z2, X3, Y3, Z3, X4, Y4, Z4
+                var X0, Y0, Z0, X1, Y1, Z1, X2, Y2, Z2
+                var X3, Y3, Z3, X4, Y4, Z4
                 if(geometry.isLine){
                   tvertices = []
                   var d = renderer.fov
@@ -568,6 +569,13 @@ const Renderer = async options => {
                       p3 = GetShaderCoord(X3, Y3, Z3, geometry, renderer)
                       pa = Math.atan2(p2[0]-p1[0], p2[1]-p1[1]) + Math.PI / 2
                       pb = Math.atan2(p3[0]-p2[0], p3[1]-p2[1]) + Math.PI / 2
+                      if(Math.abs(pa-pb) > Math.PI){
+                        if(pa < pb){
+                          pa += Math.PI*2
+                        }else{
+                          pa -= Math.PI*2
+                        }
+                      }
                     }else{
                       p1 = GetShaderCoord(X1, Y1, Z1, geometry, renderer)
                       p2 = GetShaderCoord(X2, Y2, Z2, geometry, renderer)
