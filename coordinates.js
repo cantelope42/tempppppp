@@ -544,15 +544,11 @@ const Renderer = async options => {
 
               // vertices
               if(geometry?.vertices?.length) {
-                var tvib, tgvb, tgvi, tvertices
-                
-                //var pa, pa_, pb, pc, p0, p1, p2, p3, p4, d, nx, ny, nz
+                var tvib, tgvb, tgvi, tvertices, s1, s2
                 if(geometry.isLine){
                   tvertices = []
                   var d = renderer.fov
-                  var s = geometry.size * (penumbraPass ? 4 : 1) / 50
                   var l = geometry.vertices.length
-                  //var X0, Y0, Z0, X1, Y1, Z1, X2, Y2, Z2
                   var nx, ny, nz, p1, p2
                   var X3, Y3, Z3, X4, Y4, Z4, pa, pb, pc
                   var X0a, Y0a, Z0a, X1a, Y1a, Z1a
@@ -562,6 +558,7 @@ const Renderer = async options => {
                   for(var i = 0; i < l; i+=6){
                     if(i<6){
                       if(geometry.closePath){
+                        s1 = geometry.size * (penumbraPass ? 4 : 1) / 50
                         X0a = geometry.vertices[l-6+0]
                         Y0a = geometry.vertices[l-6+1]
                         Z0a = geometry.vertices[l-6+2]
@@ -569,6 +566,7 @@ const Renderer = async options => {
                         Y0b = geometry.vertices[l-6+4]
                         Z0b = geometry.vertices[l-6+5]
                       }else{
+                        s1 = geometry.size * (penumbraPass ? 4 : 1) / 50 * 2**.5/2
                         X0a = geometry.vertices[0]
                         Y0a = geometry.vertices[1]
                         Z0a = geometry.vertices[2]
@@ -577,6 +575,7 @@ const Renderer = async options => {
                         Z0b = geometry.vertices[5]
                       }
                     }else{
+                      s1 = geometry.size * (penumbraPass ? 4 : 1) / 50
                       X0a = geometry.vertices[i-6+0]
                       Y0a = geometry.vertices[i-6+1]
                       Z0a = geometry.vertices[i-6+2]
@@ -592,6 +591,7 @@ const Renderer = async options => {
                     Z1b = geometry.vertices[i+5]
 
                     if(i<l-6){
+                      s2 = geometry.size * (penumbraPass ? 4 : 1) / 50
                       X2a = geometry.vertices[i+6+0]
                       Y2a = geometry.vertices[i+6+1]
                       Z2a = geometry.vertices[i+6+2]
@@ -600,6 +600,7 @@ const Renderer = async options => {
                       Z2b = geometry.vertices[i+6+5]
                     }else{
                       if(geometry.closePath){
+                        s2 = geometry.size * (penumbraPass ? 4 : 1) / 50
                         X2a = geometry.vertices[0]
                         Y2a = geometry.vertices[1]
                         Z2a = geometry.vertices[2]
@@ -607,6 +608,7 @@ const Renderer = async options => {
                         Y2b = geometry.vertices[4]
                         Z2b = geometry.vertices[5]
                       }else{
+                        s2 = geometry.size * (penumbraPass ? 4 : 1) / 50 * 2**.5/2
                         X2a = geometry.vertices[i+0]
                         Y2a = geometry.vertices[i+1]
                         Z2a = geometry.vertices[i+2]
@@ -617,15 +619,15 @@ const Renderer = async options => {
                     }
                     p0a = GetShaderCoord(X0a, Y0a, Z0a, geometry, renderer)
                     p0b = GetShaderCoord(X0b, Y0b, Z0b, geometry, renderer)
-                    pa  = Math.atan2(p0b[0]-p0a[0], p0b[1]-p0a[1]) + Math.PI * 2
+                    pa  = Math.atan2(p0b[0]-p0a[0], p0b[1]-p0a[1]) + Math.PI * 20
 
                     p1a = GetShaderCoord(X1a, Y1a, Z1a, geometry, renderer)
                     p1b = GetShaderCoord(X1b, Y1b, Z1b, geometry, renderer)
-                    pb  = Math.atan2(p1b[0]-p1a[0], p1b[1]-p1a[1]) + Math.PI * 2
+                    pb  = Math.atan2(p1b[0]-p1a[0], p1b[1]-p1a[1]) + Math.PI * 20
 
                     p2a = GetShaderCoord(X2a, Y2a, Z2a, geometry, renderer)
                     p2b = GetShaderCoord(X2b, Y2b, Z2b, geometry, renderer)
-                    pc  = Math.atan2(p2b[0]-p2a[0], p2b[1]-p2a[1]) + Math.PI * 2
+                    pc  = Math.atan2(p2b[0]-p2a[0], p2b[1]-p2a[1]) + Math.PI * 20
                     
                     if(Math.abs(pa-pb) > Math.PI){
                       if(pa < pb) {
