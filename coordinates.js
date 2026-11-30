@@ -622,6 +622,7 @@ const Renderer = async options => {
                       tvertices.push(nx, -ny, nz)
                       
                       if(geometry.closePath && i >= geometry.vertices.length-11){
+                        p4 = GetShaderCoord(X4, Y4, Z4, geometry, renderer)
                         pc = Math.atan2(p4[0]-p3[0], p4[1]-p3[1]) + Math.PI / 2
                         p3[0] -= renderer.width / 2
                         p3[1] -= renderer.height / 2
