@@ -617,15 +617,15 @@ const Renderer = async options => {
                     }
                     p0a = GetShaderCoord(X0a, Y0a, Z0a, geometry, renderer)
                     p0b = GetShaderCoord(X0b, Y0b, Z0b, geometry, renderer)
-                    pa  = Math.atan2(p0b[0]-p0a[0], p0b[1]-p0a[1]) + Math.PI * 2 + Math.PI/2
+                    pa  = Math.atan2(p0b[0]-p0a[0], p0b[1]-p0a[1]) + Math.PI * 2
 
                     p1a = GetShaderCoord(X1a, Y1a, Z1a, geometry, renderer)
                     p1b = GetShaderCoord(X1b, Y1b, Z1b, geometry, renderer)
-                    pb  = Math.atan2(p1b[0]-p1a[0], p1b[1]-p1a[1]) + Math.PI * 2 + Math.PI/2
+                    pb  = Math.atan2(p1b[0]-p1a[0], p1b[1]-p1a[1]) + Math.PI * 2
 
                     p2a = GetShaderCoord(X2a, Y2a, Z2a, geometry, renderer)
                     p2b = GetShaderCoord(X2b, Y2b, Z2b, geometry, renderer)
-                    pc  = Math.atan2(p2b[0]-p2a[0], p2b[1]-p2a[1]) + Math.PI * 2 + Math.PI/2
+                    pc  = Math.atan2(p2b[0]-p2a[0], p2b[1]-p2a[1]) + Math.PI * 2
                     
                     if(Math.abs(pa-pb) > Math.PI){
                       if(pa < pb) {
@@ -634,7 +634,7 @@ const Renderer = async options => {
                         pa -= Math.PI*2
                       }
                     }
-                    p1 = (pa+pb)/2
+                    p1 = (pa+pb)/2 + Math.PI/2
                     
                     if(Math.abs(pb-pc) > Math.PI){
                       if(pb < pc) {
@@ -644,7 +644,7 @@ const Renderer = async options => {
                       }
                     }
                     
-                    p2 = (pb+pc)/2
+                    p2 = (pb+pc)/2 + Math.PI/2
                     
                     p1a[0] -= renderer.width / 2
                     p1a[1] -= renderer.height / 2
