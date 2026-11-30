@@ -559,10 +559,10 @@ const Renderer = async options => {
                     Y2 = geometry.vertices[i+4]
                     Z2 = geometry.vertices[i+5]
                     
-                    if(i < geometry.vertices.length - 9){
-                      X3 = geometry.vertices[i+6]
-                      Y3 = geometry.vertices[i+7]
-                      Z3 = geometry.vertices[i+8]
+                    if(i < geometry.vertices.length - 12){
+                      X3 = geometry.vertices[i+9]
+                      Y3 = geometry.vertices[i+10]
+                      Z3 = geometry.vertices[i+11]
                     }else{
                       if(geometry.closePath){
                         X3 = geometry.vertices[0]
