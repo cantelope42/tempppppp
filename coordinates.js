@@ -628,13 +628,22 @@ const Renderer = async options => {
                     pc  = Math.atan2(p2b[0]-p2a[0], p2b[1]-p2a[1]) + Math.PI * 2 + Math.PI/2
                     
                     if(Math.abs(pa-pb) > Math.PI){
-                      if(pa < pb) pa += Math.PI*2
+                      if(pa < pb) {
+                        pa += Math.PI*2
+                      }else{
+                        pa -= Math.PI*2
+                      }
                     }
                     p1 = (pa+pb)/2
                     
                     if(Math.abs(pb-pc) > Math.PI){
-                      if(pb < pc) pb += Math.PI*2
+                      if(pb < pc) {
+                        pb += Math.PI*2
+                      }else{
+                        pb -= Math.PI*2
+                      }
                     }
+                    
                     p2 = (pb+pc)/2
                     
                     p1a[0] -= renderer.width / 2
@@ -673,7 +682,7 @@ const Renderer = async options => {
                     ny = p1a[1] + C(p1) * s / nz
                     tvertices.push(nx, -ny, nz)
                     
-                    if(i == l - 6){
+                    if(i == l - 6 && geometry.closePath){
                       p2a[0] -= renderer.width / 2
                       p2a[1] -= renderer.height / 2
                       p2b[0] -= renderer.width / 2
@@ -684,13 +693,13 @@ const Renderer = async options => {
                       p2b[1] /= d / 2
                       //p1 = (pa+pb)/2
                       //p2 = (pb+pc)/2
-                      nz = p2b[2]
-                      nx = p2b[0] + S(p1) * s / nz
-                      ny = p2b[1] + C(p1) * s / nz
+                      nz = p1b[2]
+                      nx = p1b[0] + S(p1) * s / nz
+                      ny = p1b[1] + C(p1) * s / nz
                       tvertices.push(nx, -ny, nz)
-                      nz = p2b[2]
-                      nx = p2b[0] - S(p1) * s / nz
-                      ny = p2b[1] - C(p1) * s / nz
+                      nz = p1b[2]
+                      nx = p1b[0] - S(p1) * s / nz
+                      ny = p1b[1] - C(p1) * s / nz
                       tvertices.push(nx, -ny, nz)
                       nz = p2a[2]
                       nx = p2a[0] - S(p2) * s / nz
@@ -705,9 +714,9 @@ const Renderer = async options => {
                       nx = p2a[0] + S(p2) * s / nz
                       ny = p2a[1] + C(p2) * s / nz
                       tvertices.push(nx, -ny, nz)
-                      nz = p2b[2]
-                      nx = p2b[0] + S(p1) * s / nz
-                      ny = p2b[1] + C(p1) * s / nz
+                      nz = p1b[2]
+                      nx = p1b[0] + S(p1) * s / nz
+                      ny = p1b[1] + C(p1) * s / nz
                       tvertices.push(nx, -ny, nz)
                     //}else{
                     }
