@@ -546,7 +546,7 @@ const Renderer = async options => {
               if(geometry?.vertices?.length) {
                 var tvib, tgvb, tgvi, tvertices
                 var pa, pb, pc, p1, p2, p3, d, nx, ny, nz
-                var X1, Y1, Z1, X2, Y2, Z2, X3, Y3, Z3
+                var X1, Y1, Z1, X2, Y2, Z2, X3, Y3, Z3, X4, Y4, Z4
                 if(geometry.isLine){
                   tvertices = []
                   var d = renderer.fov
