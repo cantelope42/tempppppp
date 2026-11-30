@@ -559,7 +559,7 @@ const Renderer = async options => {
                   var X2a, Y2a, Z2a, X0b, Y0b, Z0b
                   var X1b, Y1b, Z1b, X2b, Y2b, Z2b
                   var p0a, p1a, p2a, p0b, p1b, p2b
-                  for(var i = 0; i < l-6; i+=6){
+                  for(var i = 0; i < l; i+=6){
                     if(i<6){
                       if(geometry.closePath){
                         X0a = geometry.vertices[l-6+0]
@@ -607,12 +607,12 @@ const Renderer = async options => {
                         Y2b = geometry.vertices[4]
                         Z2b = geometry.vertices[5]
                       }else{
-                        X2a = geometry.vertices[i+6+0]
-                        Y2a = geometry.vertices[i+6+1]
-                        Z2a = geometry.vertices[i+6+2]
-                        X2b = geometry.vertices[i+6+3]
-                        Y2b = geometry.vertices[i+6+4]
-                        Z2b = geometry.vertices[i+6+5]
+                        X2a = geometry.vertices[i+0]
+                        Y2a = geometry.vertices[i+1]
+                        Z2a = geometry.vertices[i+2]
+                        X2b = geometry.vertices[i+3]
+                        Y2b = geometry.vertices[i+4]
+                        Z2b = geometry.vertices[i+5]
                       }
                     }
                     p0a = GetShaderCoord(X0a, Y0a, Z0a, geometry, renderer)
@@ -673,7 +673,7 @@ const Renderer = async options => {
                     ny = p1a[1] + C(p1) * s / nz
                     tvertices.push(nx, -ny, nz)
                     
-                    //if(geometry.closePath){
+                    if(i == l - 6){
                       p2a[0] -= renderer.width / 2
                       p2a[1] -= renderer.height / 2
                       p2b[0] -= renderer.width / 2
@@ -682,8 +682,8 @@ const Renderer = async options => {
                       p2a[1] /= d / 2
                       p2b[0] /= d / 2
                       p2b[1] /= d / 2
-                      p1 = (pa+pb)/2
-                      p2 = (pb+pc)/2
+                      //p1 = (pa+pb)/2
+                      //p2 = (pb+pc)/2
                       nz = p2b[2]
                       nx = p2b[0] + S(p1) * s / nz
                       ny = p2b[1] + C(p1) * s / nz
@@ -710,7 +710,7 @@ const Renderer = async options => {
                       ny = p2b[1] + C(p1) * s / nz
                       tvertices.push(nx, -ny, nz)
                     //}else{
-                    //}
+                    }
                     
                       /*
                     if(geometry.closePath){
