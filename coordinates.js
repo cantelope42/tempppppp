@@ -563,6 +563,11 @@ const Renderer = async options => {
                       X3 = geometry.vertices[i+9]
                       Y3 = geometry.vertices[i+10]
                       Z3 = geometry.vertices[i+11]
+                      p1 = GetShaderCoord(X1, Y1, Z1, geometry, renderer)
+                      p2 = GetShaderCoord(X2, Y2, Z2, geometry, renderer)
+                      p3 = GetShaderCoord(X3, Y3, Z3, geometry, renderer)
+                      pa = Math.atan2(p2[0]-p1[0], p2[1]-p1[1]) + Math.PI / 2
+                      pb = Math.atan2(p3[0]-p2[0], p3[1]-p2[1]) + Math.PI / 2
                     }else{
                       if(geometry.closePath){
                         X3 = geometry.vertices[0]
@@ -571,15 +576,21 @@ const Renderer = async options => {
                         X4 = geometry.vertices[3]
                         Y4 = geometry.vertices[4]
                         Z4 = geometry.vertices[5]
+                        p1 = GetShaderCoord(X1, Y1, Z1, geometry, renderer)
+                        p2 = GetShaderCoord(X2, Y2, Z2, geometry, renderer)
+                        p3 = GetShaderCoord(X3, Y3, Z3, geometry, renderer)
+                        pa = Math.atan2(p2[0]-p1[0], p2[1]-p1[1]) + Math.PI / 2
+                        pb = Math.atan2(p3[0]-p2[0], p3[1]-p2[1]) + Math.PI / 2
+                        p4 = GetShaderCoord(X4, Y4, Z4, geometry, renderer)
+                        pc = Math.atan2(p4[0]-p3[0], p4[1]-p3[1]) + Math.PI / 2
+                      }else{
+                        p1 = GetShaderCoord(X1, Y1, Z1, geometry, renderer)
+                        p2 = GetShaderCoord(X2, Y2, Z2, geometry, renderer)
+                        pb = pa = Math.atan2(p2[0]-p1[0], p2[1]-p1[1]) + Math.PI / 2
                       }
                     }
                     
-                    p1 = GetShaderCoord(X1, Y1, Z1, geometry, renderer)
-                    p2 = GetShaderCoord(X2, Y2, Z2, geometry, renderer)
-                    p3 = geometry.closePath ? GetShaderCoord(X3, Y3, Z3, geometry, renderer) : p2
                     if(p1[2] > -200 && p2[0] > -200 || equirectangularPlugin){
-                      pa = Math.atan2(p2[0]-p1[0], p2[1]-p1[1]) + Math.PI / 2
-                      pb = Math.atan2(p3[0]-p2[0], p3[1]-p2[1]) + Math.PI / 2
 
                       p1[0] -= renderer.width / 2
                       p1[1] -= renderer.height / 2
@@ -618,8 +629,6 @@ const Renderer = async options => {
                       tvertices.push(nx, -ny, nz)
                       
                       if(geometry.closePath && i >= geometry.vertices.length-11){
-                        p4 = GetShaderCoord(X4, Y4, Z4, geometry, renderer)
-                        pc = Math.atan2(p4[0]-p3[0], p4[1]-p3[1]) + Math.PI / 2
                         p3[0] -= renderer.width / 2
                         p3[1] -= renderer.height / 2
                         p3[0] /= d / 2
