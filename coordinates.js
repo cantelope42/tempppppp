@@ -627,7 +627,14 @@ const Renderer = async options => {
                     p2b = GetShaderCoord(X2b, Y2b, Z2b, geometry, renderer)
                     pc  = Math.atan2(p2b[0]-p2a[0], p2b[1]-p2a[1]) + Math.PI * 2 + Math.PI/2
                     
+                    if(Math.abs(pa-pb) > Math.PI){
+                      if(pa < pb) pa += Math.PI*2
+                    }
                     p1 = (pa+pb)/2
+                    
+                    if(Math.abs(pb-pc) > Math.PI){
+                      if(pb < pc) pb += Math.PI*2
+                    }
                     p2 = (pb+pc)/2
                     
                     p1a[0] -= renderer.width / 2
@@ -666,7 +673,7 @@ const Renderer = async options => {
                     ny = p1a[1] + C(p1) * s / nz
                     tvertices.push(nx, -ny, nz)
                     
-                    if(geometry.closePath){
+                    //if(geometry.closePath){
                       p2a[0] -= renderer.width / 2
                       p2a[1] -= renderer.height / 2
                       p2b[0] -= renderer.width / 2
@@ -702,7 +709,8 @@ const Renderer = async options => {
                       nx = p2b[0] + S(p1) * s / nz
                       ny = p2b[1] + C(p1) * s / nz
                       tvertices.push(nx, -ny, nz)
-                    }
+                    //}else{
+                    //}
                     
                       /*
                     if(geometry.closePath){
