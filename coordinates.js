@@ -559,7 +559,7 @@ const Renderer = async options => {
                     Y2 = geometry.vertices[i+4]
                     Z2 = geometry.vertices[i+5]
                     
-                    if(i < geometry.vertices.length-11){
+                    if(i < geometry.vertices.length-12){
                       X3 = geometry.vertices[i+9]
                       Y3 = geometry.vertices[i+10]
                       Z3 = geometry.vertices[i+11]
@@ -633,7 +633,7 @@ const Renderer = async options => {
                       ny = p1[1] + C(pa) * s / nz
                       tvertices.push(nx, -ny, nz)
                       
-                      if(geometry.closePath && i >= geometry.vertices.length-11){
+                      if(geometry.closePath && i >= geometry.vertices.length-12){
                         p3[0] -= renderer.width / 2
                         p3[1] -= renderer.height / 2
                         p3[0] /= d / 2
