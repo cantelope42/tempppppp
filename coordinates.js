@@ -659,29 +659,29 @@ const Renderer = async options => {
                     p1b[1] /= d / 2
                     
                     nz = p1a[2]
-                    nx = p1a[0] + S(p1) * s / nz
-                    ny = p1a[1] + C(p1) * s / nz
+                    nx = p1a[0] + S(p1) * s1 / nz
+                    ny = p1a[1] + C(p1) * s1 / nz
                     tvertices.push(nx, -ny, nz)
                     nz = p1a[2]
-                    nx = p1a[0] - S(p1) * s / nz
-                    ny = p1a[1] - C(p1) * s / nz
+                    nx = p1a[0] - S(p1) * s1 / nz
+                    ny = p1a[1] - C(p1) * s1 / nz
                     tvertices.push(nx, -ny, nz)
                     nz = p1b[2]
-                    nx = p1b[0] - S(p2) * s / nz
-                    ny = p1b[1] - C(p2) * s / nz
+                    nx = p1b[0] - S(p2) * s2 / nz
+                    ny = p1b[1] - C(p2) * s2 / nz
                     tvertices.push(nx, -ny, nz)
                     
                     nz = p1b[2]
-                    nx = p1b[0] - S(p2) * s / nz
-                    ny = p1b[1] - C(p2) * s / nz
+                    nx = p1b[0] - S(p2) * s2 / nz
+                    ny = p1b[1] - C(p2) * s2 / nz
                     tvertices.push(nx, -ny, nz)
                     nz = p1b[2]
-                    nx = p1b[0] + S(p2) * s / nz
-                    ny = p1b[1] + C(p2) * s / nz
+                    nx = p1b[0] + S(p2) * s2 / nz
+                    ny = p1b[1] + C(p2) * s2 / nz
                     tvertices.push(nx, -ny, nz)
                     nz = p1a[2]
-                    nx = p1a[0] + S(p1) * s / nz
-                    ny = p1a[1] + C(p1) * s / nz
+                    nx = p1a[0] + S(p1) * s1 / nz
+                    ny = p1a[1] + C(p1) * s1 / nz
                     tvertices.push(nx, -ny, nz)
                     
                     if(i == l - 6 && geometry.closePath){
@@ -696,29 +696,29 @@ const Renderer = async options => {
                       //p1 = (pa+pb)/2
                       //p2 = (pb+pc)/2
                       nz = p1b[2]
-                      nx = p1b[0] + S(p1) * s / nz
-                      ny = p1b[1] + C(p1) * s / nz
+                      nx = p1b[0] + S(p1) * s1 / nz
+                      ny = p1b[1] + C(p1) * s1 / nz
                       tvertices.push(nx, -ny, nz)
                       nz = p1b[2]
-                      nx = p1b[0] - S(p1) * s / nz
-                      ny = p1b[1] - C(p1) * s / nz
+                      nx = p1b[0] - S(p1) * s1 / nz
+                      ny = p1b[1] - C(p1) * s1 / nz
                       tvertices.push(nx, -ny, nz)
                       nz = p2a[2]
-                      nx = p2a[0] - S(p2) * s / nz
-                      ny = p2a[1] - C(p2) * s / nz
+                      nx = p2a[0] - S(p2) * s2 / nz
+                      ny = p2a[1] - C(p2) * s2 / nz
                       tvertices.push(nx, -ny, nz)
                       
                       nz = p2a[2]
-                      nx = p2a[0] - S(p2) * s / nz
-                      ny = p2a[1] - C(p2) * s / nz
+                      nx = p2a[0] - S(p2) * s2 / nz
+                      ny = p2a[1] - C(p2) * s2 / nz
                       tvertices.push(nx, -ny, nz)
                       nz = p2a[2]
-                      nx = p2a[0] + S(p2) * s / nz
-                      ny = p2a[1] + C(p2) * s / nz
+                      nx = p2a[0] + S(p2) * s2 / nz
+                      ny = p2a[1] + C(p2) * s2 / nz
                       tvertices.push(nx, -ny, nz)
                       nz = p1b[2]
-                      nx = p1b[0] + S(p1) * s / nz
-                      ny = p1b[1] + C(p1) * s / nz
+                      nx = p1b[0] + S(p1) * s1 / nz
+                      ny = p1b[1] + C(p1) * s1 / nz
                       tvertices.push(nx, -ny, nz)
                     //}else{
                     }
