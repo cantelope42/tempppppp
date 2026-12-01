@@ -590,7 +590,7 @@ const Renderer = async options => {
                     Y1b = geometry.vertices[i+4]
                     Z1b = geometry.vertices[i+5]
 
-                    if(i<l){
+                    if(i<l-6){
                       s2 = geometry.size * (penumbraPass ? 4 : 1) / 50
                       X2a = geometry.vertices[i+6+0]
                       Y2a = geometry.vertices[i+6+1]
