@@ -558,15 +558,15 @@ const Renderer = async options => {
                   for(var i = 0; i < l; i+=6){
                     if(i<6){
                       if(geometry.closePath){
-                        s1 = geometry.size * (penumbraPass ? 4 : 1) / 50
-                        X0a = geometry.vertices[l-7+0]
-                        Y0a = geometry.vertices[l-7+1]
-                        Z0a = geometry.vertices[l-7+2]
-                        X0b = geometry.vertices[l-7+3]
-                        Y0b = geometry.vertices[l-7+4]
-                        Z0b = geometry.vertices[l-7+5]
+                        s1 = geometry.size * (penumbraPass ? 4 : 1) / 50 //* 2**.5/2
+                        X0a = geometry.vertices[0]
+                        Y0a = geometry.vertices[1]
+                        Z0a = geometry.vertices[2]
+                        X0b = geometry.vertices[3]
+                        Y0b = geometry.vertices[4]
+                        Z0b = geometry.vertices[5]
                       }else{
-                        s1 = geometry.size * (penumbraPass ? 4 : 1) / 50 * 2**.5/2
+                        s1 = geometry.size * (penumbraPass ? 4 : 1) / 50 //* 2**.5/2
                         X0a = geometry.vertices[0]
                         Y0a = geometry.vertices[1]
                         Z0a = geometry.vertices[2]
@@ -598,23 +598,32 @@ const Renderer = async options => {
                       X2b = geometry.vertices[i+6+3]
                       Y2b = geometry.vertices[i+6+4]
                       Z2b = geometry.vertices[i+6+5]
+
                     }else{
                       if(geometry.closePath){
                         s2 = geometry.size * (penumbraPass ? 4 : 1) / 50
-                        X2a = geometry.vertices[0]
-                        Y2a = geometry.vertices[1]
-                        Z2a = geometry.vertices[2]
-                        X2b = geometry.vertices[3]
-                        Y2b = geometry.vertices[4]
-                        Z2b = geometry.vertices[5]
-                      }else{
-                        s2 = geometry.size * (penumbraPass ? 4 : 1) / 50 * 2**.5/2
                         X2a = geometry.vertices[i+0]
                         Y2a = geometry.vertices[i+1]
                         Z2a = geometry.vertices[i+2]
                         X2b = geometry.vertices[i+3]
                         Y2b = geometry.vertices[i+4]
                         Z2b = geometry.vertices[i+5]
+
+                        X2a = geometry.vertices[i+0]
+                        Y2a = geometry.vertices[i+1]
+                        Z2a = geometry.vertices[i+2]
+                        X2b = geometry.vertices[i+3]
+                        Y2b = geometry.vertices[i+4]
+                        Z2b = geometry.vertices[i+5]
+                      }else{
+                        s2 = geometry.size * (penumbraPass ? 4 : 1) / 50 //* 2 **.5/2
+                        X2a = geometry.vertices[i+0]
+                        Y2a = geometry.vertices[i+1]
+                        Z2a = geometry.vertices[i+2]
+                        X2b = geometry.vertices[i+3]
+                        Y2b = geometry.vertices[i+4]
+                        Z2b = geometry.vertices[i+5]
+
                       }
                     }
                     p0a = GetShaderCoord(X0a, Y0a, Z0a, geometry, renderer)
@@ -648,6 +657,10 @@ const Renderer = async options => {
                     
                     p2 = (pb+pc)/2
                     
+                    if(geometry.closePath && i < 6){
+                      //p1 -= Math.PI/4
+                    }
+                    
                     p1a[0] -= renderer.width / 2
                     p1a[1] -= renderer.height / 2
                     p1b[0] -= renderer.width / 2
@@ -658,6 +671,14 @@ const Renderer = async options => {
                     p1b[0] /= d / 2
                     p1b[1] /= d / 2
                     
+                    //if(geometry.closePath && i == l-12){
+                      //p1 -= Math.PI/4
+                    //  p2 += Math.PI/4
+                    //}
+                    if(geometry.closePath && i == l-6){
+                      //p1 += Math.PI/4
+                      p2 = (pc+pb)/2
+                    }
                     nz = p1a[2]
                     nx = p1a[0] + S(p1) * s1 / nz
                     ny = p1a[1] + C(p1) * s1 / nz
@@ -684,7 +705,7 @@ const Renderer = async options => {
                     ny = p1a[1] + C(p1) * s1 / nz
                     tvertices.push(nx, -ny, nz)
                     
-                    if(i == l - 6 && geometry.closePath){
+                    if(1 && i == l - 6 && geometry.closePath){
                       p2a[0] -= renderer.width / 2
                       p2a[1] -= renderer.height / 2
                       p2b[0] -= renderer.width / 2
@@ -693,163 +714,61 @@ const Renderer = async options => {
                       p2a[1] /= d / 2
                       p2b[0] /= d / 2
                       p2b[1] /= d / 2
-                      //p1 = (pa+pb)/2
-                      //p2 = (pb+pc)/2
-                      nz = p1b[2]
-                      nx = p1b[0] + S(p1) * s1 / nz
-                      ny = p1b[1] + C(p1) * s1 / nz
-                      tvertices.push(nx, -ny, nz)
-                      nz = p1b[2]
-                      nx = p1b[0] - S(p1) * s1 / nz
-                      ny = p1b[1] - C(p1) * s1 / nz
-                      tvertices.push(nx, -ny, nz)
-                      nz = p2a[2]
-                      nx = p2a[0] - S(p2) * s2 / nz
-                      ny = p2a[1] - C(p2) * s2 / nz
-                      tvertices.push(nx, -ny, nz)
                       
-                      nz = p2a[2]
-                      nx = p2a[0] - S(p2) * s2 / nz
-                      ny = p2a[1] - C(p2) * s2 / nz
-                      tvertices.push(nx, -ny, nz)
-                      nz = p2a[2]
-                      nx = p2a[0] + S(p2) * s2 / nz
-                      ny = p2a[1] + C(p2) * s2 / nz
-                      tvertices.push(nx, -ny, nz)
-                      nz = p1b[2]
-                      nx = p1b[0] + S(p1) * s1 / nz
-                      ny = p1b[1] + C(p1) * s1 / nz
-                      tvertices.push(nx, -ny, nz)
-                    //}else{
-                    }
-                    
-                      /*
-                    if(geometry.closePath){
-                      X0 = geometry.vertices[l - 4 + 0]
-                      Y0 = geometry.vertices[l - 4 + 1]
-                      Z0 = geometry.vertices[l - 4 + 2]
-                    }
-                    X1 = geometry.vertices[i+0]
-                    Y1 = geometry.vertices[i+1]
-                    Z1 = geometry.vertices[i+2]
-                    X2 = geometry.vertices[i+3]
-                    Y2 = geometry.vertices[i+4]
-                    Z2 = geometry.vertices[i+5]
-                    
-                    if(i < geometry.vertices.length-12){
-                      X3 = geometry.vertices[i+9]
-                      Y3 = geometry.vertices[i+10]
-                      Z3 = geometry.vertices[i+11]
-                      p1 = GetShaderCoord(X1, Y1, Z1, geometry, renderer)
-                      p2 = GetShaderCoord(X2, Y2, Z2, geometry, renderer)
-                      p3 = GetShaderCoord(X3, Y3, Z3, geometry, renderer)
-                      pa = Math.atan2(p2[0]-p1[0], p2[1]-p1[1]) + Math.PI / 2
-                      pb = Math.atan2(p3[0]-p2[0], p3[1]-p2[1]) + Math.PI / 2
-                      if(Math.abs(pa-pb) > Math.PI){
-                        if(pa < pb){
-                          pa += Math.PI*2
+                      X1a = geometry.vertices[0]
+                      Y1a = geometry.vertices[1]
+                      Z1a = geometry.vertices[2]
+                      X1b = geometry.vertices[3]
+                      Y1b = geometry.vertices[4]
+                      Z1b = geometry.vertices[5]
+                      p1a = GetShaderCoord(X1a, Y1a, Z1a, geometry, renderer)
+                      p1b = GetShaderCoord(X1b, Y1b, Z1b, geometry, renderer)
+                      p1a[0] -= renderer.width / 2
+                      p1a[1] -= renderer.height / 2
+                      p1b[0] -= renderer.width / 2
+                      p1b[1] -= renderer.height / 2
+                      p1a[0] /= d / 2
+                      p1a[1] /= d / 2
+                      p1b[0] /= d / 2
+                      p1b[1] /= d / 2
+                      pb  = Math.atan2(p1b[0]-p1a[0], p1b[1]-p1a[1]) + Math.PI * 20 + Math.PI/2
+                      
+                      if(Math.abs(pc-pb) > Math.PI){
+                        if(pc < pb) {
+                          pc += Math.PI*2
                         }else{
-                          pa -= Math.PI*2
+                          pc -= Math.PI*2
                         }
                       }
-                    }else{
-                      p1 = GetShaderCoord(X1, Y1, Z1, geometry, renderer)
-                      p2 = GetShaderCoord(X2, Y2, Z2, geometry, renderer)
-                      if(geometry.closePath){
-                        X3 = geometry.vertices[0]
-                        Y3 = geometry.vertices[1]
-                        Z3 = geometry.vertices[2]
-                        X4 = geometry.vertices[3]
-                        Y4 = geometry.vertices[4]
-                        Z4 = geometry.vertices[5]
-                        p3 = GetShaderCoord(X3, Y3, Z3, geometry, renderer)
-                        p4 = GetShaderCoord(X4, Y4, Z4, geometry, renderer)
-                        pa = Math.atan2(p2[0]-p1[0], p2[1]-p1[1]) + Math.PI / 2
-                        pb = Math.atan2(p3[0]-p2[0], p3[1]-p2[1]) + Math.PI / 2
-                        pc = Math.atan2(p4[0]-p3[0], p4[1]-p3[1]) + Math.PI / 2
-                        if(Math.abs(pc-pb) > Math.PI){
-                          if(pc < pb){
-                            pc += Math.PI*2
-                          }else{
-                            pc -= Math.PI*2
-                          }
-                        }
-                      }else{
-                        pb = pa = Math.atan2(p2[0]-p1[0], p2[1]-p1[1]) + Math.PI / 2
-                      }
+                      p1 = (pc+pb)/2
+                      p2 = (pa+pb)/2
+                      
+                      nz = p1a[2]
+                      nx = p1a[0] + S(p2) * s1 / nz
+                      ny = p1a[1] + C(p2) * s1 / nz
+                      tvertices.push(nx, -ny, nz)
+                      nz = p1a[2]
+                      nx = p1a[0] - S(p2) * s1 / nz
+                      ny = p1a[1] - C(p2) * s1 / nz
+                      tvertices.push(nx, -ny, nz)
+                      nz = p2b[2]
+                      nx = p2b[0] - S(p1) * s2 / nz
+                      ny = p2b[1] - C(p1) * s2 / nz
+                      tvertices.push(nx, -ny, nz)
+                      
+                      nz = p2b[2]
+                      nx = p2b[0] - S(p1) * s2 / nz
+                      ny = p2b[1] - C(p1) * s2 / nz
+                      tvertices.push(nx, -ny, nz)
+                      nz = p2b[2]
+                      nx = p2b[0] + S(p1) * s2 / nz
+                      ny = p2b[1] + C(p1) * s2 / nz
+                      tvertices.push(nx, -ny, nz)
+                      nz = p1a[2]
+                      nx = p1a[0] + S(p2) * s1 / nz
+                      ny = p1a[1] + C(p2) * s1 / nz
+                      tvertices.push(nx, -ny, nz)
                     }
-                    
-                    if(p1[2] > -200 && p2[0] > -200 || equirectangularPlugin){
-
-                      p1[0] -= renderer.width / 2
-                      p1[1] -= renderer.height / 2
-                      p2[0] -= renderer.width / 2
-                      p2[1] -= renderer.height / 2
-                      
-                      p1[0] /= d / 2
-                      p1[1] /= d / 2
-                      p2[0] /= d / 2
-                      p2[1] /= d / 2
-                      
-                      nz = p1[2]
-                      nx = p1[0] + S(pa) * s / nz
-                      ny = p1[1] + C(pa) * s / nz
-                      tvertices.push(nx, -ny, nz)
-                      nz = p1[2]
-                      nx = p1[0] - S(pa) * s / nz
-                      ny = p1[1] - C(pa) * s / nz
-                      tvertices.push(nx, -ny, nz)
-                      nz = p2[2]
-                      nx = p2[0] - S(pb) * s / nz
-                      ny = p2[1] - C(pb) * s / nz
-                      tvertices.push(nx, -ny, nz)
-                      
-                      nz = p2[2]
-                      nx = p2[0] - S(pb) * s / nz
-                      ny = p2[1] - C(pb) * s / nz
-                      tvertices.push(nx, -ny, nz)
-                      nz = p2[2]
-                      nx = p2[0] + S(pb) * s / nz
-                      ny = p2[1] + C(pb) * s / nz
-                      tvertices.push(nx, -ny, nz)
-                      nz = p1[2]
-                      nx = p1[0] + S(pa) * s / nz
-                      ny = p1[1] + C(pa) * s / nz
-                      tvertices.push(nx, -ny, nz)
-                      
-                      if(geometry.closePath && i >= geometry.vertices.length-12){
-                        p3[0] -= renderer.width / 2
-                        p3[1] -= renderer.height / 2
-                        p3[0] /= d / 2
-                        p3[1] /= d / 2
-                        nz = p2[2]
-                        nx = p2[0] + S(pb) * s / nz
-                        ny = p2[1] + C(pb) * s / nz
-                        tvertices.push(nx, -ny, nz)
-                        nz = p2[2]
-                        nx = p2[0] - S(pb) * s / nz
-                        ny = p2[1] - C(pb) * s / nz
-                        tvertices.push(nx, -ny, nz)
-                        nz = p3[2]
-                        nx = p3[0] - S(pc) * s / nz
-                        ny = p3[1] - C(pc) * s / nz
-                        tvertices.push(nx, -ny, nz)
-                        
-                        nz = p3[2]
-                        nx = p3[0] - S(pc) * s / nz
-                        ny = p3[1] - C(pc) * s / nz
-                        tvertices.push(nx, -ny, nz)
-                        nz = p3[2]
-                        nx = p3[0] + S(pc) * s / nz
-                        ny = p3[1] + C(pc) * s / nz
-                        tvertices.push(nx, -ny, nz)
-                        nz = p2[2]
-                        nx = p2[0] + S(pb) * s / nz
-                        ny = p2[1] + C(pb) * s / nz
-                        tvertices.push(nx, -ny, nz)
-                      }
-                    }
-                    */
                   }
                   tvertices = new Float32Array(tvertices)
 
