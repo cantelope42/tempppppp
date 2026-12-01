@@ -559,12 +559,12 @@ const Renderer = async options => {
                     if(i<6){
                       if(geometry.closePath){
                         s1 = geometry.size * (penumbraPass ? 4 : 1) / 50
-                        X0a = geometry.vertices[l-6+0]
-                        Y0a = geometry.vertices[l-6+1]
-                        Z0a = geometry.vertices[l-6+2]
-                        X0b = geometry.vertices[l-6+3]
-                        Y0b = geometry.vertices[l-6+4]
-                        Z0b = geometry.vertices[l-6+5]
+                        X0a = geometry.vertices[l-7+0]
+                        Y0a = geometry.vertices[l-7+1]
+                        Z0a = geometry.vertices[l-7+2]
+                        X0b = geometry.vertices[l-7+3]
+                        Y0b = geometry.vertices[l-7+4]
+                        Z0b = geometry.vertices[l-7+5]
                       }else{
                         s1 = geometry.size * (penumbraPass ? 4 : 1) / 50 * 2**.5/2
                         X0a = geometry.vertices[0]
