@@ -558,7 +558,7 @@ const Renderer = async options => {
                   for(var i = 0; i < l; i+=6){
                     if(i<6){
                       if(geometry.closePath){
-                        s1 = geometry.size * (penumbraPass ? 4 : 1) / 50
+                        s1 = geometry.size * (penumbraPass ? 4 : 1) / 50 * 2**.5/2
                         X0a = geometry.vertices[l-7+0]
                         Y0a = geometry.vertices[l-7+1]
                         Z0a = geometry.vertices[l-7+2]
