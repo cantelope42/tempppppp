@@ -37,6 +37,8 @@
   
   Coordinates.AnimationLoop(renderer, 'Draw')
 
+  var iLc = 128
+  
   var shaderOptions = [
     {lighting: {type: 'ambientLight', value: .33}},
     { uniform: {
@@ -50,6 +52,52 @@
     } },
   ]
   var shader = await Coordinates.BasicShader(renderer, shaderOptions)
+
+  var shaderOptions = [
+    {lighting: {type: 'ambientLight', value: 2}},
+    { uniform: {
+      type: 'phong',
+      value: 0
+    } },
+  ]
+  var spriteShader = await Coordinates.BasicShader(renderer, shaderOptions)
+
+  // populate colors array for custom attribute
+  var colors = []
+  Array(iLc).fill().map((v, i) => {
+    var rgb   = Coordinates.HSVToRGB(360/iLc*i, 1, 1)
+    var red   = rgb[0] / 256
+    var green = rgb[1] / 256
+    var blue  = rgb[2] / 256
+    colors.push(red, green, blue, 1)
+  })
+  
+  // create custom attribute shader
+  var shaderOptions = [
+    { attribute: {
+      type: 'custom',
+      enabled: true,         // can be disabled (removed from shader)
+      value: colors,         // buffer data
+      name: 'customColors',  // attribute name to inject into shader
+      stride: 4,             // in this case, we're passing RGBA floats
+      dataType: renderer.ctx.FLOAT,
+      vertDeclaration: `     // vertex shader code, pre main
+        attribute vec4 customColors;
+        varying vec4 attribCols;
+      `,
+      vertCode:        `     // vertex shader code, in main function
+        attribCols = customColors;
+      `,
+      fragDeclaration: `     // fragment shader code, pre main
+        varying vec4 attribCols;
+      `,
+      fragCode: `            // fragment shader code, in main function
+        mixColor = attribCols;
+      `,
+    }},
+  ]
+  var customAttributeShader = await Coordinates.BasicShader(renderer, shaderOptions)
+
 
   var shaderOptions = [
     {lighting: {type: 'ambientLight', value: .5}},
@@ -72,20 +120,34 @@
     size: 5e3,
     colorMix: 0,
   }
-  await Coordinates.LoadGeometry(renderer, geoOptions).then(async (geometry) => {
+  if(0) await Coordinates.LoadGeometry(renderer, geoOptions).then(async (geometry) => {
     shapes.push(geometry)
     await backgroundShader.ConnectGeometry(geometry)
   })  
   
-  var iLc = 64
+  var geoOptions = {
+    shapeType: 'rect',
+    map: 'https://srmcgann.github.io/Coordinates/resources/stars/megastar.png',
+    name: 'sprite',
+    alpha: .9,
+    disableDepthTest: false,
+    z: 30,
+    size: 80,
+    colorMix: 0,
+  }
+  await Coordinates.LoadGeometry(renderer, geoOptions).then(async (geometry) => {
+    shapes.push(geometry)
+    await spriteShader.ConnectGeometry(geometry)
+  })  
+  
   var geometryData = []
   var baseLineVerts
   var ls = 5
   for(var i = 0; i < iLc; i++){
-    var x1 = S(p=Math.PI*2/iLc*i+Math.PI/iLc) * ls
+    var x1 = S(p=Math.PI*2/(iLc-1)*i+Math.PI/iLc) * ls
     var y1 = C(p) * ls
     var z1 = 0
-    var x2 = S(p=Math.PI*2/iLc*(i+1)+Math.PI/iLc) * ls
+    var x2 = S(p=Math.PI*2/(iLc-1)*(i+1)+Math.PI/iLc) * ls
     var y2 = C(p)* ls
     var z2 = 0
     geometryData.push([x1,y1,z1], [x2,y2,z2])
@@ -93,23 +155,25 @@
   var geoOptions = {
     shapeType: 'lines',
     name: 'main',
-    size: 5,
+    size: 45,
     closePath: false,
     geometryData,
     alpha: 1,
-    penumbra: .5,
+    penumbra: 0,
     color: 0xffffff,
     colorMix: 1,
   }
   await Coordinates.LoadGeometry(renderer, geoOptions).then(async (geometry) => {
-    baseLineVerts = structuredClone(geometry.vertices)
+    //baseLineVerts = structuredClone(geometry.vertices)
     shapes.push(geometry)
+    await customAttributeShader.ConnectGeometry(geometry)
   })
   
   
   Coordinates.LoadFPSControls(renderer, {
     flyMode: true,
     crossharSel: 2,
+    showCrosshair: false,
     crosshairSize: .5,
   })
   
@@ -126,32 +190,47 @@
     shapes.forEach(shape => {
       switch(shape.name){
         case 'background':
-          //shape.yaw += .005
           renderer.Draw(shape)
         break
         case 'main':
-          for(var i = 0; i < shape.vertices.length; i += 6){
-            var j = i/6
-            if(
-              j == ((t*60|0)+0) % shape.vertices.length/6 ||
-              j == ((t*60|0)+1) % shape.vertices.length/6 ||
-              j == ((t*60|0)+2) % shape.vertices.length/6 
-            ){
-              shape.vertices[i+0] = baseLineVerts[i+0]
-              shape.vertices[i+1] = baseLineVerts[i+1]
-              shape.vertices[i+2] = baseLineVerts[i+2]
-              shape.vertices[i+3] = baseLineVerts[i+3]
-              shape.vertices[i+4] = baseLineVerts[i+4]
-              shape.vertices[i+5] = baseLineVerts[i+5]
-            }else{
-              shape.vertices[i+0] = 1e5
-              shape.vertices[i+1] = 1e5
-              shape.vertices[i+2] = 1e5
-              shape.vertices[i+3] = 1e5
-              shape.vertices[i+4] = 1e5
-              shape.vertices[i+5] = 1e5
-            }
+          var ar = shape.shader.datasets[0].optionalAttributes[0].value
+          for(var i = 0; i < ar.length; i+=4){
+            var j = (i/4/6|0)*24
+            var l = Math.min(1, Math.max(0, .5+C(Math.PI*2/(ar.length-24)*j*3+t)*.52))
+            ar[i+0] = l**.5
+            ar[i+1] = l**8*2-1
+            ar[i+2] = l**2
+            ar[i+3] = 1
           }
+          shape.z = 0
+          renderer.Draw(shape)
+          
+          for(var i = 0; i < ar.length; i+=4){
+            var j = (i/4/6|0)*24
+            var l = Math.min(1, Math.max(0, .5+C(Math.PI*2/(ar.length-24)*j*6-t)*.52))
+            ar[i+0] = l**.5
+            ar[i+1] = l**2
+            ar[i+2] = l**8*2-1
+            ar[i+3] = 1
+          }
+          
+          shape.z = 3
+          renderer.Draw(shape)
+
+          for(var i = 0; i < ar.length; i+=4){
+            var j = (i/4/6|0)*24
+            var l = Math.min(1, Math.max(0, .5+C(Math.PI*2/(ar.length-24)*j*3+t*3)*.52))
+            ar[i+0] = l**3*2-1
+            ar[i+1] = l**3*2-1
+            ar[i+2] = l**2
+            ar[i+3] = 1
+          }
+          
+          shape.z = -3
+          renderer.Draw(shape)
+        break
+        case 'sprite':
+          shape.roll = -t/16
           renderer.Draw(shape)
         break
         default:
